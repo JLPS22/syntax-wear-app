@@ -46,9 +46,9 @@ export const CEPForm = () => {
         <>
             <form className="flex gap-3" onSubmit={handleSubmit(onSubmit)} noValidate>
                 <div className="flex flex-col flex-1">
-                    <input type="text" placeholder="Insira seu CEP" className={`border border-[#c0c0c0] rounded-md p-3 ${errors.cep ? { ...register("cep") } : ""}`} {...register("cep")} />
+                    <input type="text" placeholder="Insira seu CEP" className={`border border-border rounded-md p-3 ${errors.cep ? { ...register("cep") } : ""}`} {...register("cep")} />
                     {errors.cep && (
-                        <span className="text-red-600 text-sm mt-1">{String(errors.cep.message)}</span>
+                        <span className="text-error text-sm mt-1">{String(errors.cep.message)}</span>
                     )}
                 </div>
 
@@ -64,7 +64,7 @@ export const CEPForm = () => {
 
             {addressError && (
                 <div className="mt-4">
-                    <p className="text-red-600">{addressError}</p>
+                    <p className="text-error">{addressError}</p>
                 </div>
             )}
 
