@@ -1,80 +1,79 @@
-import { useRegisterForm } from "./register-form.schema"
+import { useRegisterForm } from "./register-form.schema";
 
 export const RegisterForm = () => {
-    
-    const { register, errors, isSubmitting } = useRegisterForm();
-    
-    return(
-        <form className="text-black">
+  const { register, errors, isSubmitting } = useRegisterForm();
 
-            {/* Campo de email */}
-            <div>
-                <label className="text-xs text-gray-600">E-mail*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.email ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="email" {...register("email")} />
+  return (
+    <form className="text-black">
 
-                { errors.email && <p className="text-xs text-error mt-1">{errors.email.message}</p> }
-            </div>
+      {/* Campo de e-mail */}
+      <div>
+        <label className="text-xs text-gray-600">E-mail*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.email ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="email" {...register("email")} />
 
-            {/* Campo de senha */}
-            <div>
-                <label className="text-xs text-gray-600">Senha*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.password ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="password" {...register("password")} />
+        {errors.email && <p className="text-xs text-error mt-1">{errors.email.message}</p>}
+      </div>
 
-                { errors.password && <p className="text-xs text-error mt-1">{errors.password.message}</p> }
-            </div>
+      {/* Campo de senha */}
+      <div>
+        <label className="text-xs text-gray-600">Senha*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.password ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="password" {...register("password")} />
 
-            {/* Campo de confirmar senha */}
-            <div>
-                <label className="text-xs text-gray-600">Confirmar senha*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.confirmPassword ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="password" {...register("confirmPassword")} />
+        {errors.password && <p className="text-xs text-error mt-1">{errors.password.message}</p>}
+      </div>
 
-                { errors.confirmPassword && <p className="text-xs text-error mt-1">{errors.confirmPassword.message}</p> }
-            </div>
+      {/* Campo de confirmar senha */}
+      <div>
+        <label className="text-xs text-gray-600">Confirmar senha*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.confirmPassword ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="password" {...register("confirmPassword")} />
 
-            {/* Campo de nome */}
-            <div>
-                <label className="text-xs text-gray-600">Nome*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.firstName ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="text" {...register("firstName")} />
+        {errors.confirmPassword && <p className="text-xs text-error mt-1">{errors.confirmPassword.message}</p>}
+      </div>
 
-                { errors.firstName && <p className="text-xs text-error mt-1">{errors.firstName.message}</p> }
-            </div>
+      {/* Campo de nome */}
+      <div>
+        <label className="text-xs text-gray-600">Nome*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.firstName ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="text" {...register("firstName")} />
 
-            {/* Campo de sobrenome */}
-            <div>
-                <label className="text-xs text-gray-600">Sobrenome*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.lastName ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="text" {...register("lastName")} />
+        {errors.firstName && <p className="text-xs text-error mt-1">{errors.firstName.message}</p>}
+      </div>
 
-                { errors.lastName && <p className="text-xs text-error mt-1">{errors.lastName.message}</p> }
-            </div>
+      {/* Campo de sobrenome */}
+      <div>
+        <label className="text-xs text-gray-600">Sobrenome*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.lastName ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="text" {...register("lastName")} />
 
-            {/* Campo de CPF */}
-            <div>
-                <label className="text-xs text-gray-600">CPF*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.cpf ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="text" {...register("cpf")} />
+        {errors.lastName && <p className="text-xs text-error mt-1">{errors.lastName.message}</p>}
+      </div>
 
-                { errors.cpf && <p className="text-xs text-error mt-1">{errors.cpf.message}</p> }
-            </div>
+      {/* Campo de CPF */}
+      <div>
+        <label className="text-xs text-gray-600">CPF*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.cpf ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="text" {...register("cpf")} />
 
-            {/* Campo de data de nascimento */}
-            <div>
-                <label className="text-xs text-gray-600">Data de nascimento</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.birthDate ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="date" {...register("birthDate")} />
+        {errors.cpf && <p className="text-xs text-error mt-1">{errors.cpf.message}</p>}
+      </div>
 
-                { errors.birthDate && <p className="text-xs text-error mt-1">{errors.birthDate.message}</p> }
-            </div>
+      {/* Campo de data de nascimento */}
+      <div>
+        <label className="text-xs text-gray-600">Data de nascimento</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.birthDate ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="date" {...register("birthDate")} />
 
-            {/* Campo de telefone */}
-            <div>
-                <label className="text-xs text-gray-600">Telefone*</label>
-                <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.cellphone ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="tel" {...register("cellphone")} />
+        {errors.birthDate && <p className="text-xs text-error mt-1">{errors.birthDate.message}</p>}
+      </div>
 
-                { errors.cellphone && <p className="text-xs text-error mt-1">{errors.cellphone.message}</p> }
-            </div>
+      {/* Campo de celular */}
+      <div>
+        <label className="text-xs text-gray-600">Telefone*</label>
+        <input className={`w-full border rounded-xs px-1 mt-1 focus:outline-none focus:ring-2 ${errors.phone ? "border-red-500 focus:ring-red-400" : "border-border focus:ring-accent"}`} type="tel" {...register("phone")} />
 
-            <button disabled={isSubmitting} className="bg-accent text-white font-semibold uppercase rounded-md py-3 transition-all hover:bg-accent-hover disabled:opacity-50 w-full cursor-pointer mt-4">
-                {isSubmitting ? "Enviando..." : "Continuar"}
-            </button>
+        {errors.phone && <p className="text-xs text-error mt-1">{errors.phone.message}</p>}
+      </div>
 
-        </form>
-    )
-}
+        <button disabled={isSubmitting} className="bg-accent text-white font-semibold uppercase rounded-md py-3 transition-all hover:bg-accent-hover disabled:opacity-50 w-full cursor-pointer mt-4">
+            {isSubmitting ? "Enviando..." : "Continuar"}
+        </button>
+
+    </form>
+  );
+};

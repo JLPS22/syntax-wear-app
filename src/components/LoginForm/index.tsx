@@ -1,4 +1,4 @@
-export const LoginForm = () => {
+export const LoginForm  = () => {
     return (
         <form className="flex flex-col gap-3.5">
             <input className="border rounded-[1px] border-gray-200 w-full text-black p-3" type="email" placeholder="E-mail" />
